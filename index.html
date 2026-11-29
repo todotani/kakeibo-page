@@ -1,64 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>家計簿</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="index.js" defer></script>
-</head>
-<body>
-  <main>
-    <h1>家計簿</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>シンプルな家計簿アプリ</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>家計簿</h1>
 
-    <section aria-labelledby="entry-heading">
-      <h2 id="entry-heading">明細を登録</h2>
-      <form id="entry-form" method="post">
-        <p>
-          <label for="date">日付</label>
-          <input type="date" id="date" name="date" required>
-        </p>
-        <p>
-          <label for="item">品目</label>
-          <input type="text" id="item" name="item" required>
-        </p>
-        <p>
-          <label for="type">区分</label>
-          <select id="type" name="type" required>
-            <option value="">選択してください</option>
-            <option value="expense">支出</option>
-            <option value="income">収入</option>
-          </select>
-        </p>
-        <p>
-          <label for="amount">金額（円）</label>
-          <input type="number" id="amount" name="amount" min="1" step="1" required>
-        </p>
-        <button type="submit" disabled>追加</button>
-      </form>
-      <div id="entry-error" role="alert"></div>
-    </section>
+      <section aria-labelledby="entry-heading">
+        <h2 id="entry-heading">明細を登録</h2>
+        <form id="entry-form" method="post">
+          <p>
+            <label for="date">日付</label>
+            <input type="date" id="date" name="date" required />
+          </p>
+          <p>
+            <label for="item">品目</label>
+            <input type="text" id="item" name="item" required />
+          </p>
+          <p>
+            <label for="type">区分</label>
+            <select id="type" name="type" required>
+              <option value="">選択してください</option>
+              <option value="expense">支出</option>
+              <option value="income">収入</option>
+            </select>
+          </p>
+          <p>
+            <label for="amount">金額（円）</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="1"
+              step="1"
+              required
+            />
+          </p>
+          <button type="submit" disabled>追加</button>
+        </form>
+        <div id="entry-error" role="alert"></div>
+      </section>
 
-    <section aria-labelledby="history-heading">
-      <h2 id="history-heading">明細一覧</h2>
-      <table aria-labelledby="history-heading">
-        <thead>
-          <tr>
-            <th scope="col">日付</th>
-            <th scope="col">品目</th>
-            <th scope="col">区分</th>
-            <th scope="col">金額（円）</th>
-          </tr>
-        </thead>
-        <tbody id="entries"></tbody>
-        <tfoot>
-          <tr>
-            <th scope="row" colspan="3">合計金額（収入 − 支出）</th>
-            <td id="total-amount" aria-live="polite">—</td>
-          </tr>
-        </tfoot>
-      </table>
-    </section>
-  </main>
-</body>
+      <section aria-labelledby="history-heading">
+        <h2 id="history-heading">明細一覧</h2>
+        <table aria-labelledby="history-heading">
+          <thead>
+            <tr>
+              <th scope="col">日付</th>
+              <th scope="col">品目</th>
+              <th scope="col">区分</th>
+              <th scope="col">金額（円）</th>
+            </tr>
+          </thead>
+          <tbody id="entries"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">合計金額（収入 − 支出）</th>
+              <td id="total-amount" aria-live="polite">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+  </body>
 </html>
